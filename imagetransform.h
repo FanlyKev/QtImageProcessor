@@ -25,9 +25,13 @@ public:
     // Part 2：主視窗用這個函式把目前的影像交給轉換視窗
     void setImage(const QImage &image, const QString &sourcePath = QString());
 
+signals:
+    void imageApplied(const QImage &image);   // 按「套用」時，把結果交回主視窗
+
 private slots:
     void mirroredImage();   // 鏡射（按「執行」）
     void rotatedImage();    // 旋轉（轉動旋鈕）
+    void applyImage();      // 套用轉換結果到主視窗
     void saveImage();       // 另存轉換結果
 
 protected:
@@ -48,6 +52,7 @@ private:
     QPushButton *mirrorButton;
     QDial       *rotateDial;
     QLabel      *angleLabel;
+    QPushButton *applyButton;
     QPushButton *saveButton;
 
     // 預覽區

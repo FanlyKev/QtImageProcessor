@@ -34,6 +34,9 @@ ImageTransform::ImageTransform(QWidget *parent)
     groupLayout->addWidget(mirrorButton);
     leftLayout->addWidget(mirrorGroup);
 
+    applyButton = new QPushButton(QStringLiteral("套用"), this);
+    leftLayout->addWidget(applyButton);
+
     saveButton = new QPushButton(QStringLiteral("存檔"), this);
     leftLayout->addWidget(saveButton);
 
@@ -60,6 +63,7 @@ ImageTransform::ImageTransform(QWidget *parent)
     // typed connect：控制項事件 → 槽函數
     connect(mirrorButton, &QPushButton::clicked, this, &ImageTransform::mirroredImage);
     connect(rotateDial, &QDial::valueChanged, this, &ImageTransform::rotatedImage);
+    connect(applyButton, &QPushButton::clicked, this, &ImageTransform::applyImage);
     connect(saveButton, &QPushButton::clicked, this, &ImageTransform::saveImage);
 }
 
@@ -121,6 +125,14 @@ void ImageTransform::rotatedImage()
 
     angleLabel->setText(QStringLiteral("旋轉 %1°").arg(angle));
     updatePreview();
+}
+
+// ---------- 套用：把 dstImg 交給主視窗（重複按結果相同，不會累加） ----------
+void ImageTransform::applyImage()
+{
+    if (dstImg.isNull())
+        return;
+    emit imageApplied(dstImg);
 }
 
 // ---------- 另存：存的是 dstImg（目前結果），處理取消與失敗 ----------
